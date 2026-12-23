@@ -1,0 +1,23 @@
+import { chromium } from '/home/hatch/workspace/qc-tools-2026-12-20/node_modules/playwright/index.mjs';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root='/home/hatch/workspace/games/skyline-sprint';
+const mime={'.html':'text/html','.jpg':'image/jpeg','.png':'image/png'};
+const srv=http.createServer((req,res)=>{let p=path.join(root,req.url==='/'?'index.html':req.url.split('?')[0]);
+ fs.readFile(p,(e,d)=>{if(e){res.writeHead(404);res.end();}else{res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'text/plain'});res.end(d);}});});
+await new Promise(r=>srv.listen(8932,r));
+const browser=await chromium.launch({executablePath:'/home/hatch/.cache/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell'});
+const page=await browser.newPage({viewport:{width:1280,height:720}});
+const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+await page.goto('http://localhost:8932/');await page.waitForTimeout(800);
+await page.mouse.click(640,360);await page.waitForTimeout(1200);
+await page.evaluate(()=>window.__skyline.start());await page.waitForTimeout(2600);
+await page.evaluate(()=>window.__skyline.warp(31));await page.waitForTimeout(500);
+await page.mouse.move(640,396);await page.mouse.down();
+for(let i=0;i<30;i++){const h=await page.evaluate(()=>window.__skyline.hold());if(h)await page.mouse.move(h.x,h.y);await page.waitForTimeout(120);}
+await page.mouse.up();
+console.log('score after hold tracking:',await page.evaluate(()=>window.__skyline.score));
+await page.screenshot({path:root+'/qc/04-phase2.png'});
+await page.evaluate(()=>window.__skyline.warp(65));await page.waitForTimeout(900);
+await page.screenshot({path:root+'/qc/05-phase3.png'});
+console.log('errors:',JSON.stringify(errors));
+await browser.close();srv.close();
