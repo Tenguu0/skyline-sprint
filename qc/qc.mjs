@@ -1,7 +1,7 @@
 import { chromium } from '/home/hatch/workspace/qc-tools-2026-12-20/node_modules/playwright/index.mjs';
 import http from 'http'; import fs from 'fs'; import path from 'path';
 const root='/home/hatch/workspace/games/skyline-sprint';
-const mime={'.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
+const mime={'.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4'};
 const srv=http.createServer((req,res)=>{let p=path.join(root,req.url==='/'?'index.html':req.url.split('?')[0]);
  fs.readFile(p,(e,d)=>{if(e){res.writeHead(404);res.end();}else{res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'text/plain'});res.end(d);}});});
 await new Promise(r=>srv.listen(8931,r));
