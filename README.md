@@ -2,14 +2,14 @@
 
 ![Cover](assets/cover.jpg)
 
-A 90-second aim & reaction booth minigame built for the **Cloud9 × JetBrains Hackathon** (Event Mini Game category). One button, no tutorial, sessions under 3 minutes, designed to run on a booth screen or any phone in landscape.
+A 120-second aim & reaction booth minigame built for the **Cloud9 × JetBrains Hackathon** (Event Mini Game category). One button, no tutorial, sessions under 3 minutes, designed to run on a booth screen or any phone in landscape.
 
 **Play:** https://tenguu0.github.io/skyline-sprint/
 
 ## How it plays
 - **Phase 1 — Flick the Rings (0–30s):** tap/click neon rings before they expire. Center hits are PERFECT (200 pts).
 - **Phase 2 — Hold the Lane (30–60s):** keep your finger/cursor held inside the moving lane ring to rack up points.
-- **Phase 3 — Combo Rush (60–90s):** smaller, faster, moving rings — golden rings are worth 500.
+- **Phase 3 — Combo Rush (60–120s):** smaller, faster, moving rings — golden rings are worth 500.
 - Combo multiplies every score. End screen shows accuracy, best combo, perfects and average reaction time, then saves your name to the local booth leaderboard (top 10, localStorage).
 - **Attract mode:** after 14s idle in the lobby the game demos itself with a bot cursor — built for unattended booth screens. Touch anywhere to play.
 
