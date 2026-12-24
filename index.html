@@ -32,7 +32,7 @@ const cover=new Image();cover.src='assets/cover.jpg';
 const icon=new Image();icon.src='assets/icon.png';
 const mascot=new Image();mascot.src='assets/mascot.jpg';
 const ringCyan=new Image();ringCyan.src='assets/ring-cyan.webp';const ringGold=new Image();ringGold.src='assets/ring-gold.webp';const btnPlayImg=new Image();btnPlayImg.src='assets/btn-play.webp';const trophyImg=new Image();trophyImg.src='assets/trophy.webp';
-const mascotVid=document.createElement('video');mascotVid.loop=true;mascotVid.muted=true;mascotVid.playsInline=true;mascotVid.preload='auto';let mascotVidReady=false;mascotVid.addEventListener('canplay',()=>{mascotVidReady=true;mascotVid.play().catch(()=>{});});const MASCOT_DANCE=false;/* set true saat assets/mascot-dance.mp4 (Magic Hour) terpasang */if(MASCOT_DANCE){mascotVid.src='assets/mascot-dance.mp4';mascotVid.load();}
+const mascotVid=document.createElement('video');mascotVid.loop=true;mascotVid.muted=true;mascotVid.playsInline=true;mascotVid.preload='auto';let mascotVidReady=false;mascotVid.addEventListener('canplay',()=>{mascotVidReady=true;mascotVid.play().catch(()=>{});});const MASCOT_DANCE=true;/* set true saat assets/mascot-dance.mp4 (Magic Hour) terpasang */if(MASCOT_DANCE){mascotVid.src='assets/mascot-dance.mp4';mascotVid.load();}
 let loaded=0;const TOTAL_ASSETS=3;
 [cover,icon,mascot].forEach(i=>{i.onload=()=>loaded++;i.onerror=()=>loaded++;});
 
